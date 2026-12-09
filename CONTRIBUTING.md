@@ -19,10 +19,10 @@ Fatal crashes and some other errors are logged inside the [user data folder](htt
 
 ## Machine requirements for development
 
-* [.NET 8](https://dotnet.microsoft.com)
+* [.NET 10](https://dotnet.microsoft.com)
 * [VS Code](https://code.visualstudio.com/) or [Visual Studio](https://visualstudio.microsoft.com/pt-br/)
 
-The system requirements are the same as those for .NET 8. Development can be done on Linux, Windows and MacOS.
+The system requirements are the same as those for .NET 10. Development can be done on Linux, Windows and MacOS.
 
 The `makereleases.ps1` and `rununittests.ps1` scripts require [PowerShell](https://github.com/PowerShell/PowerShell).
 
