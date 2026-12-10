@@ -11,6 +11,7 @@ public sealed record PororocaWebSocketConnection
     PororocaRequestAuth? CustomAuth = null,
     PororocaWebSocketCompressionOptions? CompressionOptions = null,
     List<PororocaKeyValueParam>? Subprotocols = null,
+    PororocaWebSocketKeepAlive? KeepAlive = null,
     List<PororocaWebSocketClientMessage>? ClientMessages = null
 ) : PororocaRequest(PororocaRequestType.Websocket, Name)
 {
@@ -32,6 +33,7 @@ public sealed record PororocaWebSocketConnection
         CustomAuth = CustomAuth?.Copy(),
         CompressionOptions = CompressionOptions?.Copy(),
         Subprotocols = Subprotocols?.Select(s => s.Copy())?.ToList(),
+        KeepAlive = KeepAlive?.Copy(),
         ClientMessages = ClientMessages?.Select(m => m.Copy())?.ToList()
     };
 }

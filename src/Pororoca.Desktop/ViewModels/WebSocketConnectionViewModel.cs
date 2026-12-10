@@ -29,6 +29,7 @@ using static Pororoca.Domain.Features.TranslateRequest.WebSockets.ClientMessage.
 using static Pororoca.Domain.Features.TranslateRequest.WebSockets.ClientMessage.PororocaWebSocketClientMessageValidator;
 using static Pororoca.Domain.Features.TranslateRequest.WebSockets.Connection.PororocaWebSocketConnectionTranslator;
 using static Pororoca.Domain.Features.TranslateRequest.WebSockets.Connection.PororocaWebSocketConnectionValidator;
+using System.Net.WebSockets;
 
 namespace Pororoca.Desktop.ViewModels;
 
@@ -187,6 +188,8 @@ public sealed partial class WebSocketConnectionViewModel : CollectionOrganizatio
                 TranslateRequestErrors.Http2UnavailableInOSVersion => Localizer.Instance.RequestValidation.Http2Unavailable,
                 TranslateRequestErrors.WebSocketHttpVersionUnavailable => Localizer.Instance.RequestValidation.WebSocketHttpVersionUnavailable,
                 TranslateRequestErrors.WebSocketCompressionMaxWindowBitsOutOfRange => Localizer.Instance.RequestValidation.WebSocketCompressionMaxWindowBitsOutOfRange,
+                TranslateRequestErrors.WebSocketKeepAliveIntervalLowerThanZero => Localizer.Instance.RequestValidation.WebSocketKeepAliveIntervalLowerThanZero,
+                TranslateRequestErrors.WebSocketKeepAliveTimeoutLowerThanZero => Localizer.Instance.RequestValidation.WebSocketKeepAliveTimeoutLowerThanZero,
                 TranslateRequestErrors.WebSocketUnknownConnectionTranslationError => Localizer.Instance.RequestValidation.WebSocketUnknownConnectionTranslationError,
                 _ => Localizer.Instance.RequestValidation.WebSocketUnknownConnectionTranslationError
             };
@@ -247,6 +250,16 @@ public sealed partial class WebSocketConnectionViewModel : CollectionOrganizatio
 
     [Reactive]
     public partial int CompressionServerMaxWindowBits { get; set; }
+
+    #endregion
+
+    #region CONNECTION OPTION KEEP ALIVE
+
+    [Reactive]
+    public partial int KeepAliveIntervalInSeconds { get; set; }
+
+    [Reactive]
+    public partial int KeepAliveTimeoutInSeconds { get; set; }
 
     #endregion
 
@@ -430,6 +443,13 @@ public sealed partial class WebSocketConnectionViewModel : CollectionOrganizatio
 
         #endregion
 
+        #region CONNECTION OPTION KEEP ALIVE
+
+        KeepAliveIntervalInSeconds = ws.KeepAlive?.IntervalInSeconds ?? PororocaWebSocketKeepAlive.DefaultIntervalInSeconds;
+        KeepAliveTimeoutInSeconds = ws.KeepAlive?.TimeoutInSeconds ?? 0;
+
+        #endregion
+
         #endregion
 
         #region EXCHANGED MESSAGES
@@ -526,7 +546,8 @@ public sealed partial class WebSocketConnectionViewModel : CollectionOrganizatio
         Headers: RequestHeadersTableVm.Items.Count == 0 ? null : RequestHeadersTableVm.ConvertItemsToDomain(),
         ClientMessages: Items.Count == 0 ? null : Items.Select(i => i.ToWebSocketClientMessage()).ToList(),
         Subprotocols: SubprotocolsTableVm.Items.Count == 0 ? null : SubprotocolsTableVm.ConvertItemsToDomain(),
-        CompressionOptions: WrapCompressionOptionsFromInputs());
+        CompressionOptions: WrapCompressionOptionsFromInputs(),
+        KeepAlive: (KeepAliveIntervalInSeconds != PororocaWebSocketKeepAlive.DefaultIntervalInSeconds || KeepAliveTimeoutInSeconds > 0) ? new(KeepAliveIntervalInSeconds, KeepAliveTimeoutInSeconds) : null);
 
     #endregion
 

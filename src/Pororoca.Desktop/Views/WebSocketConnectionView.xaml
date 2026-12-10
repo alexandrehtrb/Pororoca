@@ -202,6 +202,9 @@
                 <ComboBoxItem
                     x:Name="cbiWsScrReqOptionCompression"
                     Content="{Binding i18n.WebSocketConnection.OptionCompression, Mode=OneWay}"/>
+                <ComboBoxItem
+                    x:Name="cbiWsScrReqOptionKeepAlive"
+                    Content="{Binding i18n.WebSocketConnection.OptionKeepAlive, Mode=OneWay}"/>
               </ComboBox>
               <!-- CONNECTION REQUEST HEADERS -->
               <Grid
@@ -429,6 +432,63 @@
                   </StackPanel>
 
                 </StackPanel>
+              </StackPanel>
+              <!-- CONNECTION KEEP-ALIVE -->
+              <StackPanel
+                  x:Name="spWsConnReqKeepAlive"
+                  Grid.Column="0"
+                  Grid.Row="1"
+                  Margin="0,12,0,12"
+                  IsVisible="{Binding ConnectionOptionSelectedIndex,
+                              Mode=OneWay,
+                              Converter={x:Static conv:WebSocketConnectionOptionMatchConverter.Instance},
+                              ConverterParameter=KeepAlive}">
+
+                <StackPanel
+                    Orientation="Horizontal">
+                  <TextBlock
+                      TextWrapping="Wrap"
+                      FontSize="14"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center"
+                      Margin="0,0,2,0"
+                      Text="{Binding i18n.WebSocketConnection.KeepAliveInterval, Mode=OneWay}"/>
+                  <TextBlock
+                      VerticalAlignment="Center"
+                      Margin="2,0,6,0"
+                      ToolTip.Tip="{Binding i18n.WebSocketConnection.KeepAliveIntervalTip, Mode=OneWay}"
+                      Classes="TipQuestionMark"/>
+                  <NumericUpDown
+                      Margin="6,0,0,0"
+                      VerticalAlignment="Center"
+                      Increment="1"
+                      Minimum="0"
+                      Value="{Binding KeepAliveIntervalInSeconds, Mode=TwoWay}"/>
+                </StackPanel>
+
+                <StackPanel
+                    Orientation="Horizontal"
+                    Margin="0,12,0,0">
+                  <TextBlock
+                      TextWrapping="Wrap"
+                      FontSize="14"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center"
+                      Margin="0,0,2,0"
+                      Text="{Binding i18n.WebSocketConnection.KeepAliveTimeout, Mode=OneWay}"/>
+                  <TextBlock
+                      VerticalAlignment="Center"
+                      Margin="2,0,6,0"
+                      ToolTip.Tip="{Binding i18n.WebSocketConnection.KeepAliveTimeoutTip, Mode=OneWay}"
+                      Classes="TipQuestionMark"/>
+                  <NumericUpDown
+                      Margin="6,0,0,0"
+                      VerticalAlignment="Center"
+                      Increment="1"
+                      Minimum="0"
+                      Value="{Binding KeepAliveTimeoutInSeconds, Mode=TwoWay}"/>
+                </StackPanel>
+                
               </StackPanel>
             </Grid>
           </TabItem>

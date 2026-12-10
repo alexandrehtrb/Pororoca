@@ -369,4 +369,77 @@ public static class PororocaWebSocketConnectionValidatorTests
 
     #endregion
 
+    #region ARE VALID WEBSOCKET KEEP-ALIVE OPTIONS
+
+    [Fact]
+    public static void Should_allow_websocket_connection_without_keep_alive_specified()
+    {
+        // GIVEN
+        var varResolver = MockVariableResolver(new());
+        var mockedHttpVersionOSVerifier = MockHttpVersionOSVerifier(true, null);
+        var mockedFileExistsVerifier = MockFileExistsVerifier(false);
+        PororocaWebSocketConnection ws = new(string.Empty, Url: "ws://www.pudim.com.br", KeepAlive: null);
+
+        // WHEN
+        Assert.True(IsValidConnection(mockedHttpVersionOSVerifier, mockedFileExistsVerifier, varResolver.GetEffectiveVariables(), varResolver.CollectionScopedAuth, ws, out _, out string? errorCode));
+
+        // THEN
+        Assert.Null(errorCode);
+    }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(30, 0)]
+    [InlineData(30, 60)]
+    [InlineData(0, 60)]
+    [InlineData(60, 120)]
+    public static void Should_allow_websocket_connection_with_keep_alive_specified_with_valid_values(int intervalinSeconds, int timeoutInSeconds)
+    {
+        // GIVEN
+        var varResolver = MockVariableResolver(new());
+        var mockedHttpVersionOSVerifier = MockHttpVersionOSVerifier(true, null);
+        var mockedFileExistsVerifier = MockFileExistsVerifier(false);
+        PororocaWebSocketConnection ws = new(string.Empty, Url: "ws://www.pudim.com.br", KeepAlive: new(intervalinSeconds, timeoutInSeconds));
+
+        // WHEN
+        Assert.True(IsValidConnection(mockedHttpVersionOSVerifier, mockedFileExistsVerifier, varResolver.GetEffectiveVariables(), varResolver.CollectionScopedAuth, ws, out _, out string? errorCode));
+
+        // THEN
+        Assert.Null(errorCode);
+    }
+
+    [Fact]
+    public static void Should_reject_websocket_connection_with_negative_keep_alive_interval()
+    {
+        // GIVEN
+        var varResolver = MockVariableResolver(new());
+        var mockedHttpVersionOSVerifier = MockHttpVersionOSVerifier(true, null);
+        var mockedFileExistsVerifier = MockFileExistsVerifier(false);
+        PororocaWebSocketConnection ws = new(string.Empty, Url: "ws://www.pudim.com.br", KeepAlive: new(-10, 0));
+
+        // WHEN
+        Assert.False(IsValidConnection(mockedHttpVersionOSVerifier, mockedFileExistsVerifier, varResolver.GetEffectiveVariables(), varResolver.CollectionScopedAuth, ws, out _, out string? errorCode));
+
+        // THEN
+        Assert.Equal(TranslateRequestErrors.WebSocketKeepAliveIntervalLowerThanZero, errorCode);
+    }
+
+    [Fact]
+    public static void Should_reject_websocket_connection_with_negative_keep_alive_timeout()
+    {
+        // GIVEN
+        var varResolver = MockVariableResolver(new());
+        var mockedHttpVersionOSVerifier = MockHttpVersionOSVerifier(true, null);
+        var mockedFileExistsVerifier = MockFileExistsVerifier(false);
+        PororocaWebSocketConnection ws = new(string.Empty, Url: "ws://www.pudim.com.br", KeepAlive: new(0, -200));
+
+        // WHEN
+        Assert.False(IsValidConnection(mockedHttpVersionOSVerifier, mockedFileExistsVerifier, varResolver.GetEffectiveVariables(), varResolver.CollectionScopedAuth, ws, out _, out string? errorCode));
+
+        // THEN
+        Assert.Equal(TranslateRequestErrors.WebSocketKeepAliveTimeoutLowerThanZero, errorCode);
+    }
+
+    #endregion
+
 }

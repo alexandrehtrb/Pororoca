@@ -1,3 +1,4 @@
+using System.Net.WebSockets;
 using NSubstitute;
 using Pororoca.Domain.Features.Entities.Pororoca;
 using Pororoca.Domain.Features.Entities.Pororoca.WebSockets;
@@ -325,6 +326,137 @@ public static class PororocaWebSocketCommonTranslatorTests
         Assert.True(clis.wsCli.Options.DangerousDeflateOptions!.ClientContextTakeover);
         Assert.Equal(12, clis.wsCli.Options.DangerousDeflateOptions!.ServerMaxWindowBits);
         Assert.False(clis.wsCli.Options.DangerousDeflateOptions!.ServerContextTakeover);
+    }
+
+    #endregion
+
+    #region KEEP ALIVE
+
+    [Fact]
+    public static void Should_not_apply_keep_alive_if_not_specified()
+    {
+        // GIVEN
+        PororocaCollection col = new(string.Empty);
+        bool disableTlsVerification = false;
+        var httpVersionVerifier = MockHttpVersionOSVerifier(true, null);
+        var httpClientProviderMock = Substitute.For<IPororocaHttpClientProvider>();
+        HttpClient httpClient = new();
+        httpClientProviderMock.Provide(Arg.Any<bool>(), Arg.Any<PororocaRequestAuth>()).Returns(httpClient);
+        PororocaWebSocketConnection ws = new(string.Empty, KeepAlive: null);
+
+        // WHEN
+        bool valid = TryTranslateConnection(httpVersionVerifier, col.GetEffectiveVariables(), col.CollectionScopedAuth, col.CollectionScopedRequestHeaders, httpClientProviderMock, ws, disableTlsVerification, out var clis, out string? errorCode);
+
+        // THEN
+        Assert.True(valid);
+        Assert.NotNull(clis.wsCli);
+        Assert.NotNull(clis.httpCli);
+        Assert.Equal(httpClient, clis.httpCli);
+        Assert.Null(errorCode);
+        Assert.Equal(WebSocket.DefaultKeepAliveInterval, clis.wsCli!.Options.KeepAliveInterval);
+        Assert.Equal(Timeout.InfiniteTimeSpan, clis.wsCli!.Options.KeepAliveTimeout);
+    }
+
+    [Fact]
+    public static void Should_not_apply_keep_alive_if_exists_but_with_default_values()
+    {
+        // GIVEN
+        PororocaCollection col = new(string.Empty);
+        bool disableTlsVerification = false;
+        var httpVersionVerifier = MockHttpVersionOSVerifier(true, null);
+        var httpClientProviderMock = Substitute.For<IPororocaHttpClientProvider>();
+        HttpClient httpClient = new();
+        httpClientProviderMock.Provide(Arg.Any<bool>(), Arg.Any<PororocaRequestAuth>()).Returns(httpClient);
+        PororocaWebSocketConnection ws = new(string.Empty, KeepAlive: new(30,0));
+
+        // WHEN
+        bool valid = TryTranslateConnection(httpVersionVerifier, col.GetEffectiveVariables(), col.CollectionScopedAuth, col.CollectionScopedRequestHeaders, httpClientProviderMock, ws, disableTlsVerification, out var clis, out string? errorCode);
+
+        // THEN
+        Assert.True(valid);
+        Assert.NotNull(clis.wsCli);
+        Assert.NotNull(clis.httpCli);
+        Assert.Equal(httpClient, clis.httpCli);
+        Assert.Null(errorCode);
+        Assert.Equal(WebSocket.DefaultKeepAliveInterval, clis.wsCli!.Options.KeepAliveInterval);
+        Assert.Equal(Timeout.InfiniteTimeSpan, clis.wsCli!.Options.KeepAliveTimeout);
+    }
+
+    [Fact]
+    public static void Should_not_apply_keep_alive_timeout_if_zero()
+    {
+        // GIVEN
+        PororocaCollection col = new(string.Empty);
+        bool disableTlsVerification = false;
+        var httpVersionVerifier = MockHttpVersionOSVerifier(true, null);
+        var httpClientProviderMock = Substitute.For<IPororocaHttpClientProvider>();
+        HttpClient httpClient = new();
+        httpClientProviderMock.Provide(Arg.Any<bool>(), Arg.Any<PororocaRequestAuth>()).Returns(httpClient);
+        PororocaWebSocketConnection ws = new(string.Empty, KeepAlive: new(45, 0));
+
+        // WHEN
+        bool valid = TryTranslateConnection(httpVersionVerifier, col.GetEffectiveVariables(), col.CollectionScopedAuth, col.CollectionScopedRequestHeaders, httpClientProviderMock, ws, disableTlsVerification, out var clis, out string? errorCode);
+
+        // THEN
+        Assert.True(valid);
+        Assert.NotNull(clis.wsCli);
+        Assert.NotNull(clis.httpCli);
+        Assert.Equal(httpClient, clis.httpCli);
+        Assert.Null(errorCode);
+        Assert.Equal(TimeSpan.FromSeconds(45), clis.wsCli!.Options.KeepAliveInterval);
+        Assert.Equal(Timeout.InfiniteTimeSpan, clis.wsCli!.Options.KeepAliveTimeout);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(60)]
+    public static void Should_apply_keep_alive_interval_if_is_different_from_default_30s(int intervalInSeconds)
+    {
+        // GIVEN
+        PororocaCollection col = new(string.Empty);
+        bool disableTlsVerification = false;
+        var httpVersionVerifier = MockHttpVersionOSVerifier(true, null);
+        var httpClientProviderMock = Substitute.For<IPororocaHttpClientProvider>();
+        HttpClient httpClient = new();
+        httpClientProviderMock.Provide(Arg.Any<bool>(), Arg.Any<PororocaRequestAuth>()).Returns(httpClient);
+        PororocaWebSocketConnection ws = new(string.Empty, KeepAlive: new(intervalInSeconds, 0));
+
+        // WHEN
+        bool valid = TryTranslateConnection(httpVersionVerifier, col.GetEffectiveVariables(), col.CollectionScopedAuth, col.CollectionScopedRequestHeaders, httpClientProviderMock, ws, disableTlsVerification, out var clis, out string? errorCode);
+
+        // THEN
+        Assert.True(valid);
+        Assert.NotNull(clis.wsCli);
+        Assert.NotNull(clis.httpCli);
+        Assert.Equal(httpClient, clis.httpCli);
+        Assert.Null(errorCode);
+        Assert.Equal(intervalInSeconds == 0 ? TimeSpan.Zero : TimeSpan.FromSeconds(intervalInSeconds), clis.wsCli!.Options.KeepAliveInterval);
+        Assert.Equal(Timeout.InfiniteTimeSpan, clis.wsCli!.Options.KeepAliveTimeout);
+    }
+
+    [Fact]
+    public static void Should_apply_keep_alive_timeout_if_greater_than_zero()
+    {
+        // GIVEN
+        PororocaCollection col = new(string.Empty);
+        bool disableTlsVerification = false;
+        var httpVersionVerifier = MockHttpVersionOSVerifier(true, null);
+        var httpClientProviderMock = Substitute.For<IPororocaHttpClientProvider>();
+        HttpClient httpClient = new();
+        httpClientProviderMock.Provide(Arg.Any<bool>(), Arg.Any<PororocaRequestAuth>()).Returns(httpClient);
+        PororocaWebSocketConnection ws = new(string.Empty, KeepAlive: new(0, 120));
+
+        // WHEN
+        bool valid = TryTranslateConnection(httpVersionVerifier, col.GetEffectiveVariables(), col.CollectionScopedAuth, col.CollectionScopedRequestHeaders, httpClientProviderMock, ws, disableTlsVerification, out var clis, out string? errorCode);
+
+        // THEN
+        Assert.True(valid);
+        Assert.NotNull(clis.wsCli);
+        Assert.NotNull(clis.httpCli);
+        Assert.Equal(httpClient, clis.httpCli);
+        Assert.Null(errorCode);
+        Assert.Equal(TimeSpan.Zero, clis.wsCli!.Options.KeepAliveInterval);
+        Assert.Equal(TimeSpan.FromSeconds(120), clis.wsCli!.Options.KeepAliveTimeout);
     }
 
     #endregion

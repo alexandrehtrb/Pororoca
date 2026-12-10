@@ -58,6 +58,7 @@ public static class PororocaWebSocketConnectionTranslator
                 SetConnectionRequestHeaders(resolvedAuth, resolvedHeaders, wsCli);
                 SetSubprotocols(resolvedSubprotocols, wsCli);
                 SetCompressionOptions(wsConn, wsCli);
+                SetKeepAliveOptions(wsConn, wsCli);
                 SetCollectHttpResponseDetails(wsCli);
 
                 wsAndHttpCli = (wsCli, httpCli);
@@ -124,5 +125,24 @@ public static class PororocaWebSocketConnectionTranslator
             };
         }
     }
+
+    private static void SetKeepAliveOptions(PororocaWebSocketConnection wsConn, ClientWebSocket wsCli)
+    {
+        // https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/websockets#keep-alive-strategies
+        // https://github.com/dotnet/dotnet/blob/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/src/runtime/src/libraries/Common/src/System/Net/WebSockets/WebSocketDefaults.cs
+        if (wsConn.KeepAlive is not null)
+        {
+            if (wsConn.KeepAlive.IntervalInSeconds != PororocaWebSocketKeepAlive.DefaultIntervalInSeconds)
+            {
+                wsCli.Options.KeepAliveInterval = wsConn.KeepAlive.IntervalPeriod;
+            }
+
+            if (wsConn.KeepAlive.TimeoutInSeconds > 0)
+            {
+                wsCli.Options.KeepAliveTimeout = wsConn.KeepAlive.TimeoutPeriod;
+            }
+        }
+    }
+
     private static void SetCollectHttpResponseDetails(ClientWebSocket wsCli) => wsCli.Options.CollectHttpResponseDetails = true;
 }

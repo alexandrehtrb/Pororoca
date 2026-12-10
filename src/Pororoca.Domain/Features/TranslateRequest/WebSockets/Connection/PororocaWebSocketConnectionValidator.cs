@@ -15,7 +15,8 @@ public static class PororocaWebSocketConnectionValidator
         TryResolveAndMakeRequestUri(effectiveVars, wsConn.Url, out resolvedUri, out errorCode)
         && httpVersionOSVerifier(wsConn.HttpVersion, out errorCode)
         && ValidateAuthParams(effectiveVars, fileExistsVerifier, ChooseRequestAuth(collectionScopedAuth, wsConn.CustomAuth), out errorCode)
-        && CheckWebSocketCompressionOptions(wsConn.CompressionOptions, out errorCode);
+        && CheckWebSocketCompressionOptions(wsConn.CompressionOptions, out errorCode)
+        && CheckWebSocketKeepAliveOptions(wsConn.KeepAlive, out errorCode);
 
     private static bool CheckWebSocketCompressionOptions(PororocaWebSocketCompressionOptions? compressionOptions, out string? errorCode)
     {
@@ -32,6 +33,30 @@ public static class PororocaWebSocketConnectionValidator
         else if (compressionOptions.ServerMaxWindowBits < 9 || compressionOptions.ServerMaxWindowBits > 15)
         {
             errorCode = TranslateRequestErrors.WebSocketCompressionMaxWindowBitsOutOfRange;
+            return false;
+        }
+        else
+        {
+            errorCode = null;
+            return true;
+        }
+    }
+
+    private static bool CheckWebSocketKeepAliveOptions(PororocaWebSocketKeepAlive? keepAliveStrategy, out string? errorCode)
+    {
+        if (keepAliveStrategy is null)
+        {
+            errorCode = null;
+            return true;
+        }
+        else if (keepAliveStrategy.IntervalInSeconds < 0)
+        {
+            errorCode = TranslateRequestErrors.WebSocketKeepAliveIntervalLowerThanZero;
+            return false;
+        }
+        else if (keepAliveStrategy.TimeoutInSeconds < 0)
+        {
+            errorCode = TranslateRequestErrors.WebSocketKeepAliveTimeoutLowerThanZero;
             return false;
         }
         else

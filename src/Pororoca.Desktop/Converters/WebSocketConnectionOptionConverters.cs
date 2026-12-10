@@ -4,7 +4,8 @@ public enum WebSocketConnectionOption
 {
     Headers = 1,
     Subprotocols = 2,
-    Compression = 3
+    Compression = 3,
+    KeepAlive = 4
 }
 
 internal static class WebSocketConnectionOptionMapping
@@ -15,6 +16,7 @@ internal static class WebSocketConnectionOptionMapping
             0 => WebSocketConnectionOption.Headers,
             1 => WebSocketConnectionOption.Subprotocols,
             2 => WebSocketConnectionOption.Compression,
+            3 => WebSocketConnectionOption.KeepAlive,
             _ => WebSocketConnectionOption.Headers
         };
 
@@ -24,6 +26,7 @@ internal static class WebSocketConnectionOptionMapping
             WebSocketConnectionOption.Headers => 0,
             WebSocketConnectionOption.Subprotocols => 1,
             WebSocketConnectionOption.Compression => 2,
+            WebSocketConnectionOption.KeepAlive => 3,
             _ => 0
         };
 }
