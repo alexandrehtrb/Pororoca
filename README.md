@@ -59,10 +59,13 @@ Money donations help us continue the development of the project and cover our ex
 
 Our donation channels are:
 
-- [OpenCollective](https://opencollective.com/pororoca)
-- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
+- [Stripe](https://donate.stripe.com/aFa8wO94wdwjbzL93PdMI00)
 - [Wise](https://wise.com/pay/me/alexandrehenriquet2) (tag: **@alexandrehenriquet2**)
 - PIX 🇧🇷 (chave: <b>alexandrehtrb@<span/>outlook.com</b>)
+- [OpenCollective](https://opencollective.com/pororoca)
+- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
+
+If possible, please donate via Wise, Stripe or PIX (if you are in Brazil). Other channels charge fees and take a longer time to transfer the donation amounts.
 
 ## Contact
 
