@@ -57,10 +57,11 @@ Pororoca 不会将用户数据（例如设置、集合、环境、硬件信息�
 
 我们的捐款渠道包括：
 
-- [OpenCollective](https://opencollective.com/pororoca)
-- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
+- [Stripe](https://donate.stripe.com/aFa8wO94wdwjbzL93PdMI00)
 - [Wise](https://wise.com/pay/me/alexandrehenriquet2) (tag: **@alexandrehenriquet2**)
 - PIX 🇧🇷 (chave: <b>alexandrehtrb@<span/>outlook.com</b>)
+- [OpenCollective](https://opencollective.com/pororoca)
+- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
 
 ## 联系方式
 

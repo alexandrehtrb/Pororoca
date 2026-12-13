@@ -59,10 +59,11 @@ Maddi bağışlar, projenin geliştirilmesini sürdürmemize ve masraflarımız�
 
 Bağış kanallarımız:
 
-* [OpenCollective](https://opencollective.com/pororoca)
-* [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
-* [Wise](https://wise.com/pay/me/alexandrehenriquet2) (etiket: **@alexandrehenriquet2**)
-* PIX 🇧🇷 (anahtar: <b>alexandrehtrb@<span/>outlook.com</b>)
+- [Stripe](https://donate.stripe.com/aFa8wO94wdwjbzL93PdMI00)
+- [Wise](https://wise.com/pay/me/alexandrehenriquet2) (etiket: **@alexandrehenriquet2**)
+- PIX 🇧🇷 (anahtar: <b>alexandrehtrb@<span/>outlook.com</b>)
+- [OpenCollective](https://opencollective.com/pororoca)
+- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
 
 ## İletişim
 

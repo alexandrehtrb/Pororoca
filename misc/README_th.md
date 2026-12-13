@@ -57,10 +57,11 @@ Pororoca ไม่ซิงค์ข้อมูลผู้ใช้ เช่�
 
 ช่องทางการบริจาคของเรา:
 
-- [OpenCollective](https://opencollective.com/pororoca)
-- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
+- [Stripe](https://donate.stripe.com/aFa8wO94wdwjbzL93PdMI00)
 - [Wise](https://wise.com/pay/me/alexandrehenriquet2) (แท็ก: **@alexandrehenriquet2**)
 - PIX 🇧🇷 (คีย์: <b>alexandrehtrb@<span/>outlook.com</b>)
+- [OpenCollective](https://opencollective.com/pororoca)
+- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
 
 ## ติดต่อ
 

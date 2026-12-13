@@ -59,10 +59,11 @@ Pororoca не синхронізує дані користувача, такі �
 
 Наші канали для пожертв:
 
-- [OpenCollective](https://opencollective.com/pororoca)
-- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
+- [Stripe](https://donate.stripe.com/aFa8wO94wdwjbzL93PdMI00)
 - [Wise](https://wise.com/pay/me/alexandrehenriquet2) (тег: **@alexandrehenriquet2**)
 - PIX 🇧🇷 (ключ: <b>alexandrehtrb@<span/>outlook.com</b>)
+- [OpenCollective](https://opencollective.com/pororoca)
+- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
 
 ## Контакти
 

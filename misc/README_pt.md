@@ -59,10 +59,11 @@ Doações em dinheiro nos ajudam a continuar o desenvolvimento e cobrir despesas
 
 Nossos canais de doação são:
 
+- PIX 🇧🇷 (chave: <b>alexandrehtrb@<span/>outlook.com</b>)
+- [Stripe](https://donate.stripe.com/aFa8wO94wdwjbzL93PdMI00)
+- [Wise](https://wise.com/pay/me/alexandrehenriquet2) (tag: **@alexandrehenriquet2**)
 - [OpenCollective](https://opencollective.com/pororoca)
 - [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
-- [Wise](https://wise.com/pay/me/alexandrehenriquet2) (tag: **@alexandrehenriquet2**)
-- PIX 🇧🇷 (chave: <b>alexandrehtrb@<span/>outlook.com</b>)
 
 ## Contato
 

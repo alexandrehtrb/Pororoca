@@ -57,10 +57,11 @@ Las donaciones en efectivo nos ayudan a continuar con el desarrollo del proyecto
 
 Nuestros canales de donación son:
 
-- [OpenCollective](https://opencollective.com/pororoca)
-- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
+- [Stripe](https://donate.stripe.com/aFa8wO94wdwjbzL93PdMI00)
 - [Wise](https://wise.com/pay/me/alexandrehenriquet2) (tag: **@alexandrehenriquet2**)
 - PIX 🇧🇷 (chave: <b>alexandrehtrb@<span/>outlook.com</b>)
+- [OpenCollective](https://opencollective.com/pororoca)
+- [GitHub Sponsors](https://github.com/sponsors/alexandrehtrb)
 
 ## Contacto
 
