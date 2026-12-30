@@ -127,6 +127,10 @@ public sealed partial class MainWindowViewModel : ViewModelBase, ICollectionOrga
     public partial bool IsLanguageUkrainian { get; set; }
     public ReactiveCommand<RxVoid, RxVoid> SelectLanguageUkrainianCmd { get; }
 
+    [Reactive]
+    public partial bool IsLanguageMarathi { get; set; }
+    public ReactiveCommand<RxVoid, RxVoid> SelectLanguageMarathiCmd { get; }
+
 
     #endregion
 
@@ -275,6 +279,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, ICollectionOrga
         SelectLanguageThaiCmd = ReactiveCommand.Create(() => SelectLanguage(Language.Thai));
         SelectLanguageTurkishCmd = ReactiveCommand.Create(() => SelectLanguage(Language.Turkish));
         SelectLanguageUkrainianCmd = ReactiveCommand.Create(() => SelectLanguage(Language.Ukrainian));
+        SelectLanguageMarathiCmd = ReactiveCommand.Create(() => SelectLanguage(Language.Marathi));
         #endregion
 
         #region THEMES
@@ -445,6 +450,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, ICollectionOrga
         IsLanguageThai = lang == Language.Thai;
         IsLanguageTurkish = lang == Language.Turkish;
         IsLanguageUkrainian = lang == Language.Ukrainian;
+        IsLanguageMarathi = lang == Language.Marathi;
         foreach (var col in CollectionsGroupViewDataCtx.Items)
         {
             col.EnvironmentsGroupVm.UpdateSelectedEnvironmentName();
