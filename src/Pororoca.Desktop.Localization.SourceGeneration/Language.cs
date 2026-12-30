@@ -12,7 +12,8 @@ public enum Language
     Polish,
     Thai,
     Turkish,
-    Ukrainian
+    Ukrainian,
+    Marathi
 }
             
 public static class LanguageExtensions
@@ -30,6 +31,7 @@ public static class LanguageExtensions
         Language.Thai => "th-th",
         Language.Turkish => "tr-tr",
         Language.Ukrainian => "uk-ua",
+        Language.Marathi => "mr-in",
         _ => "en-gb",
     };
 
@@ -46,6 +48,7 @@ public static class LanguageExtensions
         "th-th" => Language.Thai,
         "tr-tr" => Language.Turkish,
         "uk-ua" => Language.Ukrainian,
+        "mr-in" => Language.Marathi,
         _ => throw new KeyNotFoundException($"No language found for LCID '{lcid}'.")
     };
 }
